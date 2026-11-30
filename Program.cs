@@ -1,27 +1,15 @@
-﻿
+﻿// EXERCICIO 25
 using System;
 
-class Rectangulo
+class Ponto
 {
-    double largura, altura;
+    public int X;
+    public int Y;
 
-    // Construtor
-    public Rectangulo(double largura, double altura)
+    public Ponto(int x, int y)
     {
-        this.largura = largura;
-        this.altura = altura;
-    }
-
-    // Método para calcular a área
-    public double Area()
-    {
-        return largura * altura;
-    }
-
-    // Método para calcular o perímetro
-    public double Perimetro()
-    {
-        return 2 * (largura + altura);
+        X = x;
+        Y = y;
     }
 }
 
@@ -29,19 +17,14 @@ class Program
 {
     static void Main()
     {
-        Rectangulo r1 = new Rectangulo(5, 3);
-        Rectangulo r2 = new Rectangulo(8, 4);
-        Rectangulo r3 = new Rectangulo(6, 5);
+        Ponto p1 = new Ponto(5, 10);
+        Ponto p2 = new Ponto(5, 10);
 
-        Console.WriteLine("Área 1: " + r1.Area());
-        Console.WriteLine("Área 2: " + r2.Area());
-        Console.WriteLine("Área 3: " + r3.Area());
+        Console.WriteLine(p1 == p2);
 
-        if (r1.Area() > r2.Area() && r1.Area() > r3.Area())
-            Console.WriteLine("O rectângulo 1 tem maior área.");
-        else if (r2.Area() > r3.Area())
-            Console.WriteLine("O rectângulo 2 tem maior área.");
-        else
-            Console.WriteLine("O rectângulo 3 tem maior área.");
+        Ponto p3 = p1;
+        p3.X = 20;
+
+        Console.WriteLine("P1: " + p1.X + ", " + p1.Y);
     }
 }
