@@ -12,17 +12,6 @@ class Ponto
         Y = y;
     }
 }
-
-
-
-
-
-
-
-// ============ Exercicico CONTA BANCARIA ============
-
-
-
 class Program
 {
     static void Main()
@@ -37,6 +26,14 @@ class Program
 
         Console.WriteLine("P1: " + p1.X + ", " + p1.Y);
     }
+
+
+
+// ============ Exercicico CONTA BANCARIA ============
+
+
+
+
 }using System;
 
 // ============ 1. CLASSE CLIENTE ============
