@@ -1,0 +1,138 @@
+﻿// EXERCICIO 25
+using System;
+
+class Ponto
+{
+    public int X;
+    public int Y;
+
+    public Ponto(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+}
+
+
+
+
+
+
+
+// ============ Exercicico CONTA BANCARIA ============
+
+
+
+class Program
+{
+    static void Main()
+    {
+        Ponto p1 = new Ponto(5, 10);
+        Ponto p2 = new Ponto(5, 10);
+
+        Console.WriteLine(p1 == p2);
+
+        Ponto p3 = p1;
+        p3.X = 20;
+
+        Console.WriteLine("P1: " + p1.X + ", " + p1.Y);
+    }
+}using System;
+
+// ============ 1. CLASSE CLIENTE ============
+public class Cliente
+{
+    public string Nome 
+    public string NumeroBI 
+    public string Telefone 
+
+    // Construtor 1: vazio
+    public Cliente()
+    {
+        Nome = "Sem Nome";
+        NumeroBI = "000000000LA000";
+        Telefone = "000000000";
+    }
+
+    // Construtor 2: com parâmetros
+    public Cliente(string nome, string numeroBI, string telefone)
+    {
+        Nome = nome;
+        NumeroBI = numeroBI;
+        Telefone = telefone;
+    }
+
+    // Método que devolve os dados formatados
+    public string DadosFormatados()
+    {
+        return $"Nome: {Nome} | BI: {NumeroBI} | Tel: {Telefone}";
+    }
+}
+
+// ============ 2. CLASSE CONTA BANCÁRIA ============
+public class ContaBancaria
+{
+    public Cliente Titular { get; set; }
+    public double Saldo { get; set; }
+
+    // Contador STATIC do total de contas criadas
+    public static int TotalContasCriadas = 0;
+
+    public ContaBancaria(Cliente titular, double saldoInicial)
+    {
+        Titular = titular;
+        Saldo = saldoInicial;
+        TotalContasCriadas++; // Cada vez que cria uma conta, soma 1
+    }
+
+    public void Depositar(double valor)
+    {
+        Saldo += valor;
+    }
+
+    public string Mostrar()
+    {
+        return $"{Titular.DadosFormatados()} | Saldo: {Saldo} Kz";
+    }
+}
+
+// ============ 3. MAIN ============
+class Program
+{
+    static void Main(string[] args)
+    {
+        // Criar 3 clientes usando os 2 construtores
+        Cliente c1 = new Cliente("Adelino Siliveli", "004567890LA045", "923456789");
+        Cliente c2 = new Cliente("Maria José", "001234567LA021", "924111222");
+        Cliente c3 = new Cliente(); // usa o construtor vazio
+        c3.Nome = "João Pedro";
+        c3.NumeroBI = "009876543LA033";
+        c3.Telefone = "925333444";
+
+        // Criar 3 contas
+        ContaBancaria conta1 = new ContaBancaria(c1, 50000);
+        ContaBancaria conta2 = new ContaBancaria(c2, 120000);
+        ContaBancaria conta3 = new ContaBancaria(c3, 80000);
+
+        // Fazer depósitos
+        conta1.Depositar(20000); // fica 70000
+        conta2.Depositar(10000); // fica 130000
+        conta3.Depositar(50000); // fica 130000
+
+        // Mostrar total de contas (ponto 2)
+        Console.WriteLine($"Total de contas criadas: {ContaBancaria.TotalContasCriadas}\n");
+
+        // Mostrar as 3 contas
+        Console.WriteLine(conta1.Mostrar());
+        Console.WriteLine(conta2.Mostrar());
+        Console.WriteLine(conta3.Mostrar());
+
+        // Achar a conta com maior saldo (ponto 3)
+        ContaBancaria maior = conta1;
+        if (conta2.Saldo > maior.Saldo) maior = conta2;
+        if (conta3.Saldo > maior.Saldo) maior = conta3;
+
+        Console.WriteLine("\n--- CONTA COM MAIOR SALDO ---");
+        Console.WriteLine(maior.Mostrar());
+    }
+}
